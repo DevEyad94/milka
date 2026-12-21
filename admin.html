@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>لوحة الحضور</title>
+<style>
+body{margin:0;background:#E9EEF2;color:#273445;font-family:Tahoma,sans-serif;line-height:1.6}
+main{max-width:760px;margin:0 auto;padding:24px 16px}
+[hidden]{display:none!important}
+input,button{font:inherit;min-height:44px;border-radius:10px;border:1px solid #273445;padding:6px 14px}
+button{background:#273445;color:#fff;cursor:pointer}
+button.line{background:transparent;color:#273445}
+form{display:grid;gap:10px;max-width:340px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.stats div{background:#fff;border-radius:12px;padding:10px;text-align:center}
+.stats b{display:block;font-size:30px}
+.wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:#fff}
+th,td{padding:8px 10px;border-bottom:1px solid #d5dde4;text-align:right;white-space:nowrap}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+</style>
+</head>
+<body>
+<main>
+  <h1>لوحة الحضور</h1>
+  <form id="login">
+    <input id="email" type="email" placeholder="البريد الإلكتروني" autocomplete="username" required dir="ltr">
+    <input id="password" type="password" placeholder="كلمة المرور" autocomplete="current-password" required dir="ltr">
+    <button type="submit">دخول</button>
+  </form>
+  <p id="msg" role="status"></p>
+  <section id="dash" hidden>
+    <div class="bar">
+      <button id="refresh" type="button">تحديث</button>
+      <button id="csv" type="button" class="line">تنزيل CSV</button>
+      <button id="out" type="button" class="line">خروج</button>
+    </div>
+    <div class="stats">
+      <div><b id="s-yes">0</b>مؤكدون</div>
+      <div><b id="s-people">0</b>عدد الأشخاص</div>
+      <div><b id="s-no">0</b>معتذرون</div>
+    </div>
+    <div class="wrap"><table>
+      <thead><tr><th>الاسم</th><th>الهاتف</th><th>الحالة</th><th>العدد</th><th>التاريخ</th><th></th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+  </section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script>
+const db = supabase.createClient(CONFIG.url, CONFIG.key);
+const $ = id => document.getElementById(id);
+let data = [];
+
+async function load() {
+  const res = await db.from('rsvp').select('*').order('created_at', { ascending: false });
+  if (res.error) { $('msg').textContent = 'تعذّر تحميل البيانات: ' + res.error.message; return; }
+  data = res.data;
+  const yes = data.filter(r => r.attending);
+  $('s-yes').textContent = yes.length;
+  $('s-people').textContent = yes.reduce((n, r) => n + r.guests, 0);
+  $('s-no').textContent = data.length - yes.length;
+  $('rows').replaceChildren(...data.map(row));
+  $('msg').textContent = data.length ? '' : 'لا توجد ردود بعد';
+}
+
+function row(r) {
+  const tr = document.createElement('tr');
+  const cells = [r.name, r.phone, r.attending ? 'سيحضر' : 'معتذر', r.guests, new Date(r.created_at).toLocaleDateString('en-GB')];
+  cells.forEach((v, i) => {
+    const td = document.createElement('td');
+    td.textContent = v;
+    if (i === 1) td.dir = 'ltr';
+    tr.append(td);
+  });
+  const del = document.createElement('button');
+  del.className = 'line';
+  del.textContent = 'حذف';
+  del.onclick = async () => {
+    if (!confirm('حذف رد ' + r.name + '؟')) return;
+    const { error } = await db.from('rsvp').delete().eq('id', r.id);
+    if (error) $('msg').textContent = 'تعذّر الحذف'; else load();
+  };
+  const td = document.createElement('td');
+  td.append(del);
+  tr.append(td);
+  return tr;
+}
+
+function show(session) {
+  $('login').hidden = !!session;
+  $('dash').hidden = !session;
+  if (session) load(); else { data = []; $('rows').replaceChildren(); }
+}
+
+$('login').onsubmit = async e => {
+  e.preventDefault();
+  const { data: d, error } = await db.auth.signInWithPassword({ email: $('email').value, password: $('password').value });
+  if (error) { $('msg').textContent = 'بيانات الدخول غير صحيحة'; return; }
+  $('password').value = '';
+  show(d.session);
+};
+$('refresh').onclick = load;
+$('out').onclick = async () => { await db.auth.signOut(); $('msg').textContent = ''; show(null); };
+$('csv').onclick = () => {
+  // Prefix formula characters so a spreadsheet treats guest input as text
+  const safe = v => '"' + String(v).replace(/^([=+\-@])/, "'$1").replace(/"/g, '""') + '"';
+  const lines = [['name', 'phone', 'attending', 'guests', 'date'], ...data.map(r => [r.name, r.phone, r.attending ? 'yes' : 'no', r.guests, r.created_at])];
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['\ufeff' + lines.map(l => l.map(safe).join(',')).join('\r\n')], { type: 'text/csv' }));
+  a.download = 'rsvp.csv';
+  a.click();
+};
+db.auth.getSession().then(({ data }) => show(data.session));
+</script>
+</body>
+</html>

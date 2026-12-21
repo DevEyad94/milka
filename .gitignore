@@ -1,0 +1,4 @@
+HANDOVER.md
+*.csv
+.env*
+.DS_Store

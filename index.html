@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>موقع دعوة عقد القران</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Concept: the printed card, continued. Giant إ and ف on a silver-blue satin ground; slate ink; pearl accents. */
+:root{
+  --satin-1:#E9EEF2; --satin-2:#C9D4DD; --satin-3:#E4E9EE;
+  --ink:#273445; --ink-2:#44546A; --silver:#9FB0C0; --pearl-edge:#6E7E92;
+  --display:'Aref Ruqaa','Amiri',serif; --serif:'Amiri',serif; --body:'Tajawal',sans-serif;
+  color-scheme: light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:linear-gradient(135deg,var(--satin-1) 0%,var(--satin-2) 48%,var(--satin-3) 100%);background-attachment:fixed;color:var(--ink);font-family:var(--body);line-height:1.7;-webkit-text-size-adjust:100%}
+.col{max-width:480px;margin:0 auto}
+.hero{container-type:inline-size;position:relative;width:100%;aspect-ratio:1;overflow:hidden}
+.hero .l{position:absolute;font-family:var(--display);font-weight:700;line-height:1;color:var(--ink)}
+.hero .alef{right:-2.1cqw;top:-13.9cqw;font-size:64cqw}
+.hero .fa{left:-6.2cqw;bottom:-6.9cqw;font-size:48.6cqw}
+.hero .top{position:absolute;left:0;right:0;top:3.5cqw;text-align:center}
+.hero .top p{margin:0;font-size:4.2cqw;line-height:1.6;color:var(--ink-2)}
+.hero .top h1{margin:1cqw 0 0;font-family:var(--display);font-weight:700;font-size:10.4cqw;line-height:1.25}
+.hero .first{margin:0;font-family:var(--display);font-weight:700;font-size:13.9cqw;line-height:1.1;margin-top:.35cqw;position:relative;top:-3.1cqw}
+.hero .top .host{font-family:var(--serif);font-weight:700;font-size:5.6cqw;line-height:1.4;color:var(--ink)!important;margin:.35cqw 0 1cqw!important}
+.hero .top p.son{line-height:1.4;margin-top:.7cqw}
+.hero .rule{display:flex;align-items:center;justify-content:center;gap:2.4cqw;width:69cqw;margin:3.1cqw auto 0}
+.hero .rule span{flex:1;height:1px}
+.hero .rule span:first-child{background:linear-gradient(to left,#8FA1B3,rgba(143,161,179,0))}
+.hero .rule span:last-child{background:linear-gradient(to right,#8FA1B3,rgba(143,161,179,0))}
+.hero .rule i{display:block;flex:none;width:2.4cqw;height:2.4cqw;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#C4CBD3 50%,var(--pearl-edge))}
+.hero .info{position:absolute;left:0;right:0;bottom:5.6cqw;margin:0;text-align:center;font-size:4.2cqw;font-weight:700;line-height:1.55}
+.hero .info em{display:block;margin-top:.7cqw;font-style:normal;font-weight:400;color:var(--ink-2)}
+.pearls{display:flex;gap:6px;margin:8px 0}
+.pearls i{display:block;width:8px;height:8px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#C4CBD3 50%,var(--pearl-edge))}
+.verse{background:var(--ink);color:#EEF2F6;text-align:center;padding:34px 28px}
+.verse blockquote{margin:0;font-family:var(--serif);font-size:25px;line-height:1.9}
+.verse cite{display:block;margin-top:8px;font-style:normal;font-size:14px;color:#B7C3D0}
+.sec{padding:34px 24px 6px}
+.sec h2{margin:0 0 14px;font-family:var(--display);font-size:26px;line-height:1.3}
+.count{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.tile{background:rgba(255,255,255,.62);border:1px solid rgba(39,52,69,.18);border-radius:14px;padding:12px 4px 8px;text-align:center}
+.tile b{display:block;font-family:var(--display);font-size:34px;line-height:1.2;font-variant-numeric:tabular-nums}
+.tile span{font-size:14px;color:var(--ink-2)}
+.done{display:none;margin:0;font-family:var(--display);font-size:26px;text-align:center}
+.rows{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.rows li{display:flex;gap:14px;align-items:center;background:rgba(255,255,255,.62);border:1px solid rgba(39,52,69,.18);border-radius:14px;padding:14px 16px}
+.rows svg{flex:none;width:26px;height:26px;stroke:var(--ink);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.rows small{display:block;font-size:13px;color:var(--ink-2)}
+.rows strong{font-size:17px;font-weight:700}
+.actions{display:grid;gap:10px;padding:18px 24px 6px}
+.btn{display:flex;justify-content:center;align-items:center;min-height:48px;border-radius:14px;font:700 16px var(--body);text-decoration:none;cursor:pointer;border:1.5px solid var(--ink)}
+.btn.fill{background:var(--ink);color:#fff}
+.btn.line{background:transparent;color:var(--ink)}
+.cal summary{list-style:none}
+.cal summary::-webkit-details-marker{display:none}
+.cal[open] summary{background:var(--ink-2)}
+.cal-list{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.cal-note{margin:10px 0 0;font-size:13px;text-align:center;color:var(--ink-2)}
+.cal-list #ics{grid-column:1/-1}
+.cal-list .btn{min-height:44px;font-size:15px}
+.btn:focus-visible{outline:3px solid var(--silver);outline-offset:2px}
+.note{min-height:22px;margin:0;text-align:center;font-size:14px;color:var(--ink-2)}
+footer{text-align:center;padding:30px 24px 44px}
+footer .pearls{justify-content:center}
+footer p{margin:0;font-family:var(--display);font-size:24px}
+#rsvp{display:grid;gap:12px}
+#rsvp label{display:grid;gap:4px;font-weight:700;font-size:15px}
+#rsvp input[type=text],#rsvp input[type=tel],#rsvp select{width:100%;min-height:48px;padding:8px 14px;border-radius:14px;border:1px solid rgba(39,52,69,.3);background:rgba(255,255,255,.75);color:var(--ink);font:400 16px var(--body)}
+#rsvp input[type=tel]{text-align:right}
+#rsvp fieldset{border:0;margin:0;padding:0;display:flex;gap:18px;flex-wrap:wrap}
+#rsvp legend{font-weight:700;font-size:15px;margin-bottom:4px;padding:0}
+#rsvp label.opt{display:flex;align-items:center;gap:8px;min-height:40px}
+#rsvp [hidden]{display:none}
+</style>
+</head>
+<body>
+<main class="col">
+  <section class="hero" aria-label="الدعوة">
+    <div class="l alef" aria-hidden="true">إ</div>
+    <div class="l fa" aria-hidden="true">ف</div>
+    <div class="top">
+      <p>يتشرف</p>
+      <p class="host">عبدالله بن قاسم بن حمزة الحمزة</p>
+      <p>بدعوتكم لحضور</p>
+      <h1>عقد قران</h1>
+      <p class="son">ابنه</p>
+      <h2 class="first">إياد</h2>
+      <div class="rule" aria-hidden="true"><span></span><i></i><span></span></div>
+    </div>
+    <p class="info">الجمعة ٥ فبراير ٢٠٢٧م<br>الساعة ٨:٣٠ مساءً<em>مجمع أهل البيت (ع) - القرم</em></p>
+  </section>
+
+  <section class="verse">
+    <blockquote>﴿ وَأَنكِحُوا الْأَيَامَىٰ مِنكُمْ وَالصَّالِحِينَ مِنْ عِبَادِكُمْ وَإِمَائِكُمْ ۚ إِن يَكُونُوا فُقَرَاءَ يُغْنِهِمُ اللَّهُ مِن فَضْلِهِ ۗ وَاللَّهُ وَاسِعٌ عَلِيمٌ ﴾</blockquote>
+    <cite>سورة النور، الآية ٣٢</cite>
+  </section>
+
+  <section class="sec" aria-labelledby="h-count">
+    <h2 id="h-count">يبدأ الحفل بعد</h2>
+    <div class="count" id="count" role="timer" aria-live="off">
+      <div class="tile"><b id="d">٠</b><span>يوم</span></div>
+      <div class="tile"><b id="h">٠</b><span>ساعة</span></div>
+      <div class="tile"><b id="m">٠</b><span>دقيقة</span></div>
+      <div class="tile"><b id="s">٠</b><span>ثانية</span></div>
+    </div>
+    <p class="done" id="done">حان الموعد، نسعد بحضوركم</p>
+  </section>
+
+  <section class="sec" aria-labelledby="h-det">
+    <h2 id="h-det">التفاصيل</h2>
+    <ul class="rows">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><div><small>التاريخ</small><strong>الجمعة ٥ فبراير ٢٠٢٧م</strong></div></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><small>الوقت</small><strong>الساعة ٨:٣٠ مساءً</strong></div></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><div><small>المكان</small><strong>مجمع أهل البيت (ع) - القرم</strong></div></li>
+    </ul>
+  </section>
+
+  <section class="sec" aria-labelledby="h-rsvp">
+    <h2 id="h-rsvp">تأكيد الحضور</h2>
+    <form id="rsvp" novalidate>
+      <label>الاسم<input id="r-name" name="name" type="text" maxlength="80" autocomplete="name" required></label>
+      <label>رقم الهاتف<input id="r-phone" name="phone" type="tel" maxlength="20" autocomplete="tel" dir="ltr" placeholder="9XXXXXXX" required></label>
+      <fieldset>
+        <legend>هل ستحضر؟</legend>
+        <label class="opt"><input type="radio" name="att" value="yes" checked> سأحضر</label>
+        <label class="opt"><input type="radio" name="att" value="no"> أعتذر</label>
+      </fieldset>
+      <label id="g-wrap">عدد الحضور<select id="r-guests"><option value="1">١</option><option value="2">٢</option><option value="3">٣</option><option value="4">٤</option><option value="5">٥</option></select></label>
+      <button class="btn fill" id="r-send" type="submit">أرسل التأكيد</button>
+      <p class="note" id="r-note" role="status"></p>
+    </form>
+  </section>
+
+  <div class="actions">
+    <a class="btn fill" href="https://www.google.com/maps/search/?api=1&query=%D9%85%D8%AC%D9%85%D8%B9+%D8%A3%D9%87%D9%84+%D8%A7%D9%84%D8%A8%D9%8A%D8%AA+%D8%A7%D9%84%D9%82%D8%B1%D9%85+%D9%85%D8%B3%D9%82%D8%B7">افتح الموقع في الخرائط</a>
+    <details class="cal">
+      <summary class="btn fill">أضف إلى التقويم</summary>
+      <div class="cal-list">
+        <a class="btn line" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%D8%B9%D9%82%D8%AF%20%D9%82%D8%B1%D8%A7%D9%86%20%D8%A5%D9%8A%D8%A7%D8%AF&amp;dates=20270205T163000Z/20270205T193000Z&amp;location=%D9%85%D8%AC%D9%85%D8%B9%20%D8%A3%D9%87%D9%84%20%D8%A7%D9%84%D8%A8%D9%8A%D8%AA%20%28%D8%B9%29%20-%20%D8%A7%D9%84%D9%82%D8%B1%D9%85%D8%8C%20%D9%85%D8%B3%D9%82%D8%B7&amp;details=%D8%AF%D8%B9%D9%88%D8%A9%20%D8%B9%D9%82%D8%AF%20%D9%82%D8%B1%D8%A7%D9%86%20%D8%A5%D9%8A%D8%A7%D8%AF%20%D8%A8%D9%86%20%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D9%84%D9%87%20%D8%A8%D9%86%20%D9%82%D8%A7%D8%B3%D9%85%20%D8%A8%D9%86%20%D8%AD%D9%85%D8%B2%D8%A9%20%D8%A7%D9%84%D8%AD%D9%85%D8%B2%D8%A9%0A__SITEENC__" target="_blank" rel="noopener">تقويم جوجل</a>
+        <a class="btn line" href="https://outlook.live.com/calendar/0/deeplink/compose?path=%2Fcalendar%2Faction%2Fcompose&amp;rru=addevent&amp;subject=%D8%B9%D9%82%D8%AF%20%D9%82%D8%B1%D8%A7%D9%86%20%D8%A5%D9%8A%D8%A7%D8%AF&amp;startdt=2027-02-05T16%3A30%3A00Z&amp;enddt=2027-02-05T19%3A30%3A00Z&amp;location=%D9%85%D8%AC%D9%85%D8%B9%20%D8%A3%D9%87%D9%84%20%D8%A7%D9%84%D8%A8%D9%8A%D8%AA%20%28%D8%B9%29%20-%20%D8%A7%D9%84%D9%82%D8%B1%D9%85%D8%8C%20%D9%85%D8%B3%D9%82%D8%B7&amp;body=%D8%AF%D8%B9%D9%88%D8%A9%20%D8%B9%D9%82%D8%AF%20%D9%82%D8%B1%D8%A7%D9%86%20%D8%A5%D9%8A%D8%A7%D8%AF%20%D8%A8%D9%86%20%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D9%84%D9%87%20%D8%A8%D9%86%20%D9%82%D8%A7%D8%B3%D9%85%20%D8%A8%D9%86%20%D8%AD%D9%85%D8%B2%D8%A9%20%D8%A7%D9%84%D8%AD%D9%85%D8%B2%D8%A9%0A__SITEENC__" target="_blank" rel="noopener">Outlook</a>
+        <a class="btn line" href="https://outlook.office.com/calendar/0/deeplink/compose?path=%2Fcalendar%2Faction%2Fcompose&amp;rru=addevent&amp;subject=%D8%B9%D9%82%D8%AF%20%D9%82%D8%B1%D8%A7%D9%86%20%D8%A5%D9%8A%D8%A7%D8%AF&amp;startdt=2027-02-05T16%3A30%3A00Z&amp;enddt=2027-02-05T19%3A30%3A00Z&amp;location=%D9%85%D8%AC%D9%85%D8%B9%20%D8%A3%D9%87%D9%84%20%D8%A7%D9%84%D8%A8%D9%8A%D8%AA%20%28%D8%B9%29%20-%20%D8%A7%D9%84%D9%82%D8%B1%D9%85%D8%8C%20%D9%85%D8%B3%D9%82%D8%B7&amp;body=%D8%AF%D8%B9%D9%88%D8%A9%20%D8%B9%D9%82%D8%AF%20%D9%82%D8%B1%D8%A7%D9%86%20%D8%A5%D9%8A%D8%A7%D8%AF%20%D8%A8%D9%86%20%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D9%84%D9%87%20%D8%A8%D9%86%20%D9%82%D8%A7%D8%B3%D9%85%20%D8%A8%D9%86%20%D8%AD%D9%85%D8%B2%D8%A9%20%D8%A7%D9%84%D8%AD%D9%85%D8%B2%D8%A9%0A__SITEENC__" target="_blank" rel="noopener">Office 365</a>
+        <a class="btn line" href="https://calendar.yahoo.com/?v=60&amp;title=%D8%B9%D9%82%D8%AF%20%D9%82%D8%B1%D8%A7%D9%86%20%D8%A5%D9%8A%D8%A7%D8%AF&amp;st=20270205T163000Z&amp;et=20270205T193000Z&amp;in_loc=%D9%85%D8%AC%D9%85%D8%B9%20%D8%A3%D9%87%D9%84%20%D8%A7%D9%84%D8%A8%D9%8A%D8%AA%20%28%D8%B9%29%20-%20%D8%A7%D9%84%D9%82%D8%B1%D9%85%D8%8C%20%D9%85%D8%B3%D9%82%D8%B7&amp;desc=%D8%AF%D8%B9%D9%88%D8%A9%20%D8%B9%D9%82%D8%AF%20%D9%82%D8%B1%D8%A7%D9%86%20%D8%A5%D9%8A%D8%A7%D8%AF%20%D8%A8%D9%86%20%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D9%84%D9%87%20%D8%A8%D9%86%20%D9%82%D8%A7%D8%B3%D9%85%20%D8%A8%D9%86%20%D8%AD%D9%85%D8%B2%D8%A9%20%D8%A7%D9%84%D8%AD%D9%85%D8%B2%D8%A9%0A__SITEENC__" target="_blank" rel="noopener">Yahoo</a>
+        <button class="btn line" id="ics" type="button">Apple / ملف .ics</button>
+      </div>
+      <p class="cal-note" id="icsmsg" hidden></p>
+    </details>
+    <button class="btn line" id="copy" type="button">انسخ تفاصيل الدعوة</button>
+    <p class="note" id="note" role="status"></p>
+  </div>
+
+  <footer>
+    <div class="pearls" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <p>بحضوركم تكتمل أفراحنا</p>
+  </footer>
+</main>
+<script>
+(function(){
+  var target=new Date('2027-02-05T20:30:00+04:00').getTime();
+  var ar=function(n){return String(n).replace(/\d/g,function(x){return '٠١٢٣٤٥٦٧٨٩'[x]})};
+  var el=function(i){return document.getElementById(i)};
+  function tick(){
+    var t=target-Date.now();
+    if(t<=0){el('count').style.display='none';el('done').style.display='block';return}
+    var s=Math.floor(t/1000);
+    el('d').textContent=ar(Math.floor(s/86400));
+    el('h').textContent=ar(Math.floor(s%86400/3600));
+    el('m').textContent=ar(Math.floor(s%3600/60));
+    el('s').textContent=ar(s%60);
+  }
+  tick();setInterval(tick,1000);
+  var text='🤍 يتشرف عبدالله بن قاسم بن حمزة الحمزة بدعوتكم لحضور عقد قران ابنه إياد\n\n📅 الجمعة ٥ فبراير ٢٠٢٧م\n🕣 الساعة ٨:٣٠ مساءً\n📍 مجمع أهل البيت (ع) - القرم\n\n🗺️ الموقع على خرائط جوجل:\nhttps://www.google.com/maps/search/?api=1&query=%D9%85%D8%AC%D9%85%D8%B9+%D8%A3%D9%87%D9%84+%D8%A7%D9%84%D8%A8%D9%8A%D8%AA+%D8%A7%D9%84%D9%82%D8%B1%D9%85+%D9%85%D8%B3%D9%82%D8%B7\n\n🔗 تفاصيل الدعوة:\n'+location.href.split('#')[0]+'\n\nبحضوركم تكتمل أفراحنا 🌿';
+  el('copy').addEventListener('click',function(){
+    var n=el('note');
+    try{navigator.clipboard.writeText(text).then(function(){n.textContent='تم النسخ'},function(){n.textContent='تعذر النسخ، انسخ التفاصيل من الأعلى'})}
+    catch(e){n.textContent='تعذر النسخ، انسخ التفاصيل من الأعلى'}
+  });
+})();
+
+(function(){
+  var ICS="BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Eyad Wedding//AR\r\nCALSCALE:GREGORIAN\r\nMETHOD:PUBLISH\r\nBEGIN:VEVENT\r\nUID:eyad-nikah-20270205@invitation\r\nDTSTAMP:20261121T150000Z\r\nDTSTART:20270205T163000Z\r\nDTEND:20270205T193000Z\r\nSUMMARY:عقد قران إياد\r\nLOCATION:مجمع أهل البيت (ع) - القرم، مسقط\r\nDESCRIPTION:دعوة عقد قران إياد بن عبدالله بن قاسم بن حمزة الحمزة\\n__SITE__\r\nURL:__SITE__\r\nBEGIN:VALARM\r\nTRIGGER:-P1D\r\nACTION:DISPLAY\r\nDESCRIPTION:غدًا عقد قران إياد\r\nEND:VALARM\r\nBEGIN:VALARM\r\nTRIGGER:-PT2H\r\nACTION:DISPLAY\r\nDESCRIPTION:عقد قران إياد بعد ساعتين\r\nEND:VALARM\r\nEND:VEVENT\r\nEND:VCALENDAR";
+  document.getElementById('ics').addEventListener('click',function(){
+    var url=URL.createObjectURL(new Blob([ICS.split('__SITE__').join(location.href.split('#')[0])],{type:'text/calendar;charset=utf-8'}));
+    var l=document.createElement('a');l.href=url;l.download='invitation.ics';document.body.appendChild(l);l.click();l.remove();
+    setTimeout(function(){URL.revokeObjectURL(url)},1000);
+  });
+})();
+</script>
+<script src="config.js"></script>
+<script>
+(function(){
+  var page=location.href.split('#')[0];
+  document.querySelectorAll('.cal-list a').forEach(function(a){a.href=a.href.replace('__SITEENC__',encodeURIComponent(page))});
+  var f=document.getElementById('rsvp'),note=document.getElementById('r-note'),btn=document.getElementById('r-send');
+  var latin=function(v){return v.replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)})};
+  f.addEventListener('change',function(){document.getElementById('g-wrap').hidden=f.elements.att.value==='no'});
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var name=document.getElementById('r-name').value.trim();
+    var phone=latin(document.getElementById('r-phone').value).replace(/[\s-]/g,'').replace(/^00/,'+');
+    if(/^[79]\d{7}$/.test(phone))phone='+968'+phone;
+    if(name.length<2){note.textContent='اكتب اسمك من فضلك';return}
+    if(!/^\+\d{8,15}$/.test(phone)){note.textContent='اكتب رقم هاتف صحيح';return}
+    var yes=f.elements.att.value==='yes';
+    btn.disabled=true;note.textContent='جارٍ الإرسال...';
+    fetch(CONFIG.url+'/rest/v1/rsvp',{method:'POST',headers:{apikey:CONFIG.key,'Content-Type':'application/json',Prefer:'return=minimal'},
+      body:JSON.stringify({name:name,phone:phone,attending:yes,guests:yes?Number(document.getElementById('r-guests').value):0})})
+    .then(function(r){
+      if(r.ok){note.textContent=yes?'تم تأكيد حضورك، نسعد بكم':'وصلنا اعتذارك، شكرًا لك';f.reset();document.getElementById('g-wrap').hidden=false}
+      else if(r.status===409){note.textContent='هذا الرقم مسجّل من قبل. للتعديل تواصل مع أهل الدعوة'}
+      else throw 0;
+    }).catch(function(){note.textContent='تعذّر الإرسال، حاول مرة أخرى'}).then(function(){btn.disabled=false});
+  });
+})();
+</script>
+</body>
+</html>
