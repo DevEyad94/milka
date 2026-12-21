@@ -3,7 +3,7 @@ create table public.rsvp (
   name text not null check (char_length(name) between 2 and 80),
   phone text not null unique check (phone ~ '^\+[0-9]{8,15}$'),
   attending boolean not null,
-  guests int not null check (guests between 0 and 5),
+  guests int not null check (guests between 0 and 50),
   created_at timestamptz not null default now()
 );
 

@@ -138,7 +138,7 @@ footer p{margin:0;font-family:var(--display);font-size:24px}
           <label class="opt"><input type="radio" name="party" value="solo"> فردي</label>
           <label class="opt"><input type="radio" name="party" value="group"> مجموعة</label>
         </fieldset>
-        <label id="g-num" hidden>كم عددكم (شاملًا لك)؟<input id="r-guests" name="guests" type="text" inputmode="numeric" pattern="[0-9٠-٩]*" maxlength="1" dir="ltr" placeholder="٢ - ٥"></label>
+        <label id="g-num" hidden>كم عددكم (شاملًا لك)؟<input id="r-guests" name="guests" type="text" inputmode="numeric" pattern="[0-9٠-٩]*" maxlength="2" dir="ltr" placeholder="٢ - ٥٠"></label>
       </div>
       <button class="btn fill" id="r-send" type="submit">أرسل التأكيد</button>
       <p class="note" id="r-note" role="status"></p>
@@ -218,7 +218,7 @@ footer p{margin:0;font-family:var(--display);font-size:24px}
     var yes=f.elements.att.value==='yes';
     var party=f.elements.party.value,guests=party==='solo'?1:Number(latin(document.getElementById('r-guests').value.trim()));
     if(yes&&!party){note.textContent='اختر فردي أو مجموعة';return}
-    if(yes&&party==='group'&&!(guests>=2&&guests<=5)){note.textContent='اكتب عدد المجموعة من ٢ إلى ٥';return}
+    if(yes&&party==='group'&&!(guests>=2&&guests<=50)){note.textContent='اكتب عدد المجموعة من ٢ إلى ٥٠';return}
     btn.disabled=true;note.textContent='جارٍ الإرسال...';
     fetch(CONFIG.url+'/rest/v1/rsvp',{method:'POST',headers:{apikey:CONFIG.key,'Content-Type':'application/json',Prefer:'return=minimal'},
       body:JSON.stringify({name:name,phone:phone,attending:yes,guests:yes?guests:0})})
