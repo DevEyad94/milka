@@ -69,6 +69,8 @@ footer{text-align:center;padding:30px 24px 44px}
 footer .pearls{justify-content:center}
 footer p{margin:0;font-family:var(--display);font-size:24px}
 #rsvp{display:grid;gap:12px}
+#rsvp [hidden]{display:none}
+#g-wrap{display:grid;gap:12px}
 #rsvp label{display:grid;gap:4px;font-weight:700;font-size:15px}
 #rsvp input[type=text],#rsvp input[type=tel],#rsvp select,#rsvp #r-guests{width:100%;min-height:48px;padding:8px 14px;border-radius:14px;border:1px solid rgba(39,52,69,.3);background:rgba(255,255,255,.75);color:var(--ink);font:400 16px var(--body)}
 #rsvp input[type=tel],#rsvp #r-guests{text-align:right}
@@ -130,7 +132,14 @@ footer p{margin:0;font-family:var(--display);font-size:24px}
         <label class="opt"><input type="radio" name="att" value="yes" checked> سأحضر</label>
         <label class="opt"><input type="radio" name="att" value="no"> أعتذر</label>
       </fieldset>
-      <label id="g-wrap">عدد الحضور<input id="r-guests" name="guests" type="text" inputmode="numeric" pattern="[0-9٠-٩]*" maxlength="1" value="1" dir="ltr" placeholder="1"></label>
+      <div id="g-wrap">
+        <fieldset>
+          <legend>عدد الحضور</legend>
+          <label class="opt"><input type="radio" name="party" value="solo"> فردي</label>
+          <label class="opt"><input type="radio" name="party" value="group"> مجموعة</label>
+        </fieldset>
+        <label id="g-num" hidden>كم عددكم (شاملًا لك)؟<input id="r-guests" name="guests" type="text" inputmode="numeric" pattern="[0-9٠-٩]*" maxlength="1" dir="ltr" placeholder="٢ - ٥"></label>
+      </div>
       <button class="btn fill" id="r-send" type="submit">أرسل التأكيد</button>
       <p class="note" id="r-note" role="status"></p>
     </form>
@@ -197,7 +206,8 @@ footer p{margin:0;font-family:var(--display);font-size:24px}
   document.querySelectorAll('.cal-list a').forEach(function(a){a.href=a.href.replace('__SITEENC__',encodeURIComponent(page))});
   var f=document.getElementById('rsvp'),note=document.getElementById('r-note'),btn=document.getElementById('r-send');
   var latin=function(v){return v.replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)})};
-  f.addEventListener('change',function(){document.getElementById('g-wrap').hidden=f.elements.att.value==='no'});
+  var sync=function(){document.getElementById('g-wrap').hidden=f.elements.att.value==='no';document.getElementById('g-num').hidden=f.elements.party.value!=='group'};
+  f.addEventListener('change',sync);f.addEventListener('reset',function(){setTimeout(sync)});
   f.addEventListener('submit',function(e){
     e.preventDefault();
     var name=document.getElementById('r-name').value.trim();
@@ -206,13 +216,14 @@ footer p{margin:0;font-family:var(--display);font-size:24px}
     if(name.length<2){note.textContent='اكتب اسمك من فضلك';return}
     if(!/^\+\d{8,15}$/.test(phone)){note.textContent='اكتب رقم هاتف صحيح';return}
     var yes=f.elements.att.value==='yes';
-    var guests=Number(latin(document.getElementById('r-guests').value.trim()));
-    if(yes&&!(guests>=1&&guests<=5)){note.textContent='اكتب عدد الحضور من ١ إلى ٥';return}
+    var party=f.elements.party.value,guests=party==='solo'?1:Number(latin(document.getElementById('r-guests').value.trim()));
+    if(yes&&!party){note.textContent='اختر فردي أو مجموعة';return}
+    if(yes&&party==='group'&&!(guests>=2&&guests<=5)){note.textContent='اكتب عدد المجموعة من ٢ إلى ٥';return}
     btn.disabled=true;note.textContent='جارٍ الإرسال...';
     fetch(CONFIG.url+'/rest/v1/rsvp',{method:'POST',headers:{apikey:CONFIG.key,'Content-Type':'application/json',Prefer:'return=minimal'},
       body:JSON.stringify({name:name,phone:phone,attending:yes,guests:yes?guests:0})})
     .then(function(r){
-      if(r.ok){note.textContent=yes?'تم تأكيد حضورك، نسعد بكم':'وصلنا اعتذارك، شكرًا لك';f.reset();document.getElementById('g-wrap').hidden=false}
+      if(r.ok){note.textContent=yes?'تم تأكيد حضورك، نسعد بكم':'وصلنا اعتذارك، شكرًا لك';f.reset()}
       else if(r.status===409){note.textContent='هذا الرقم مسجّل من قبل. للتعديل تواصل مع أهل الدعوة'}
       else throw 0;
     }).catch(function(){note.textContent='تعذّر الإرسال، حاول مرة أخرى'}).then(function(){btn.disabled=false});
