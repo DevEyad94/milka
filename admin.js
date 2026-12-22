@@ -146,7 +146,10 @@ function row(r) {
   const st = document.createElement('td'), tag = document.createElement('span');
   tag.className = 'tag ' + (r.pending ? 'p' : r.attending ? 'y' : 'n'); tag.textContent = r.pending ? 'لم يردّ' : r.attending ? 'سيحضر' : 'معتذر';
   st.append(tag); tr.append(st, mk(r.phone, true));
-  if (r.pending) { tr.append(mk('-'), mk('-'), mk('')); return tr; }
+  const change = document.createElement('button');
+  change.className = 'line'; change.textContent = 'تعديل';
+  change.onclick = () => openEdit(r);
+  if (r.pending) { const td = document.createElement('td'); td.append(change); tr.append(mk('-'), mk('-'), td); return tr; }
   tr.append(mk(r.attending ? r.guests : '-'), mk(new Date(r.created_at).toLocaleDateString('en-GB')));
   const del = document.createElement('button');
   del.className = 'danger'; del.textContent = 'حذف';
@@ -155,9 +158,38 @@ function row(r) {
     const { error } = await db.from('rsvp').delete().eq('id', r.id);
     if (error) say('m-dash', 'تعذّر الحذف'); else load();
   };
-  const td = document.createElement('td'); td.append(del); tr.append(td);
+  const td = document.createElement('td'); td.append(change, del); tr.append(td);
   return tr;
 }
+
+// ---- Change a reply (also records one for a guest who has not replied) ----
+let editing = null;
+const syncEdit = () => { const yes = $('edit-att').value === 'yes'; $('edit-n-wrap').hidden = !yes; $('edit-n').disabled = !yes; };
+
+function openEdit(r) {
+  editing = r;
+  $('edit-t').textContent = r.name;
+  $('edit-att').value = r.pending || r.attending ? 'yes' : 'no';
+  $('edit-n').value = r.guests || 1;
+  say('m-edit', '');
+  syncEdit();
+  $('edit').showModal();
+}
+
+$('edit-att').onchange = syncEdit;
+$('edit-no').onclick = () => $('edit').close();
+$('f-edit').onsubmit = async e => {
+  e.preventDefault();
+  const attending = $('edit-att').value === 'yes';
+  const change = { attending, guests: attending ? Number($('edit-n').value) : 0 };
+  // .select() makes a change blocked by the database visible as an empty result
+  const { data: saved, error } = editing.pending
+    ? await db.from('rsvp').insert({ name: editing.name, phone: editing.phone, ...change }).select()
+    : await db.from('rsvp').update(change).eq('id', editing.id).select();
+  if (error || !saved.length) { say('m-edit', 'تعذّر الحفظ. هل شغّلت supabase/admin-edit.sql؟'); return; }
+  $('edit').close();
+  load();
+};
 
 function confirmBox(title, text) {
   return new Promise(res => {
