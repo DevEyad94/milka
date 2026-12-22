@@ -186,7 +186,7 @@ $('f-edit').onsubmit = async e => {
   const { data: saved, error } = editing.pending
     ? await db.from('rsvp').insert({ name: editing.name, phone: editing.phone, ...change }).select()
     : await db.from('rsvp').update(change).eq('id', editing.id).select();
-  if (error || !saved.length) { say('m-edit', 'تعذّر الحفظ. هل شغّلت supabase/admin-edit.sql؟'); return; }
+  if (error || !saved.length) { say('m-edit', 'تعذّر الحفظ. هل شغّلت supabase/edit-replies.sql؟'); return; }
   $('edit').close();
   load();
 };

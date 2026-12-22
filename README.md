@@ -18,6 +18,9 @@ Arabic invitation page with RSVP, and a private dashboard. Hosting: GitHub Pages
 ## Guest list (optional)
 Run `supabase/guests.sql`, then upload `name, phone` lines in the dashboard. Listed guests confirm with only their phone number. Anyone who types a listed number sees that guest's name.
 
+## Changing replies
+Run `supabase/edit-replies.sql`. Guests can then resend the form with the same phone to change their reply, and the dashboard can edit any reply. The phone number is the only check for guests.
+
 ## GitHub Pages
 Settings > Pages > Deploy from a branch > `main` / root.
 Invitation: `https://USERNAME.github.io/REPO/` - dashboard: add `admin.html`.

@@ -269,12 +269,18 @@ html{scroll-behavior:smooth}
     if(yes&&!party){note.textContent='اختر فردي أو مجموعة';return}
     if(yes&&party==='group'&&!(guests>=2&&guests<=50)){note.textContent='اكتب عدد المجموعة من ٢ إلى ٥٠';return}
     btn.disabled=true;note.textContent='جارٍ الإرسال...';
-    fetch(CONFIG.url+'/rest/v1/rsvp',{method:'POST',headers:{apikey:CONFIG.key,'Content-Type':'application/json',Prefer:'return=minimal'},
-      body:JSON.stringify({name:name,phone:phone,attending:yes,guests:yes?guests:0})})
-    .then(function(r){
-      if(r.ok){note.textContent=yes?'تم تأكيد حضورك، نسعد بكم':'وصلنا اعتذارك، شكرًا لك';f.reset()}
-      else if(r.status===409){note.textContent='هذا الرقم مسجّل من قبل. للتعديل تواصل مع أهل الدعوة'}
-      else throw 0;
+    var count=yes?guests:0;
+    var post=function(path,body){return fetch(CONFIG.url+'/rest/v1/'+path,{method:'POST',headers:{apikey:CONFIG.key,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(body)})};
+    var done=function(updated){note.textContent=updated?'تم تحديث ردك':yes?'تم تأكيد حضورك، نسعد بكم':'وصلنا اعتذارك، شكرًا لك';f.reset()};
+    post('rpc/submit_reply',{p_phone:phone,p_name:name,p_attending:yes,p_guests:count}).then(function(r){
+      if(r.ok)return r.json().then(function(x){done(x==='updated')});
+      if(r.status!==404)throw 0;
+      // Database not upgraded yet: first replies only
+      return post('rsvp',{name:name,phone:phone,attending:yes,guests:count}).then(function(r2){
+        if(r2.ok)done(false);
+        else if(r2.status===409)note.textContent='هذا الرقم مسجّل من قبل. للتعديل تواصل مع أهل الدعوة';
+        else throw 0;
+      });
     }).catch(function(){note.textContent='تعذّر الإرسال، حاول مرة أخرى'}).then(function(){btn.disabled=false});
   });
 })();
