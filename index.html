@@ -78,6 +78,38 @@ footer p{margin:0;font-family:var(--display);font-size:24px}
 #rsvp legend{font-weight:700;font-size:15px;margin-bottom:4px;padding:0}
 #rsvp label.opt{display:flex;align-items:center;gap:8px;min-height:40px}
 #rsvp [hidden]{display:none}
+
+/* ---- Polish ---- */
+html{scroll-behavior:smooth}
+.sec h2{display:flex;align-items:center;gap:10px}
+.sec h2::after{content:"";flex:1;height:1px;background:linear-gradient(to left,rgba(143,161,179,.7),rgba(143,161,179,0))}
+.tile,.rows li{box-shadow:0 1px 2px rgba(39,52,69,.06),0 8px 22px -12px rgba(39,52,69,.25);backdrop-filter:blur(6px)}
+.rows li{transition:transform .2s}
+.rows li:hover{transform:translateY(-1px)}
+#rsvp{background:rgba(255,255,255,.55);border:1px solid rgba(39,52,69,.16);border-radius:22px;padding:20px 18px;gap:16px;box-shadow:0 18px 40px -22px rgba(39,52,69,.35)}
+#rsvp input[type=text],#rsvp input[type=tel]{transition:border-color .15s,box-shadow .15s,background .15s}
+#rsvp input[type=text]:focus,#rsvp input[type=tel]:focus{outline:0;border-color:var(--ink);background:#fff;box-shadow:0 0 0 4px rgba(68,84,106,.18)}
+#rsvp fieldset{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#rsvp legend{grid-column:1/-1;float:right;width:100%;margin-bottom:0}
+#rsvp label.opt{position:relative;justify-content:center;min-height:48px;border:1.5px solid rgba(39,52,69,.28);border-radius:14px;background:rgba(255,255,255,.6);cursor:pointer;font-weight:700;transition:background .15s,color .15s,border-color .15s}
+#rsvp label.opt input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+#rsvp label.opt:has(input:checked){background:var(--ink);color:#fff;border-color:var(--ink)}
+#rsvp label.opt:has(input:focus-visible){outline:3px solid var(--silver);outline-offset:2px}
+#r-send{min-height:52px;font-size:17px;box-shadow:0 10px 24px -12px rgba(39,52,69,.7);transition:transform .15s,opacity .15s}
+#r-send:active{transform:scale(.98)}
+#r-send:disabled{opacity:.6;cursor:wait}
+.note:not(:empty){padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.7);color:var(--ink)}
+.actions{padding-top:26px}
+.actions>.btn.fill,.cal summary.btn.fill{background:rgba(255,255,255,.55);color:var(--ink)}
+.cal[open] summary{background:var(--ink);color:#fff}
+.btn{transition:background .15s,color .15s,transform .15s}
+.btn:hover{background:var(--ink);color:#fff}
+.btn:active{transform:scale(.98)}
+@media(prefers-reduced-motion:no-preference){
+  .sec,.verse,.actions{animation:rise .6s both ease-out}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
