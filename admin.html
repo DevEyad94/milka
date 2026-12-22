@@ -39,7 +39,7 @@ main{max-width:900px;margin:0 auto;padding:22px 16px 40px}
 header.top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px}
 header.top h1{margin:0;font-size:22px}
 header.top small{color:var(--ink2)}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:16px 0}
 .stats div{background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:16px;padding:12px;text-align:center;font-size:13px;color:var(--ink2)}
 .stats b{display:block;font-size:30px;color:var(--ink)}
 .tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
@@ -61,7 +61,13 @@ td button{min-height:34px;padding:0 12px;font-size:13px}
 .guests[open]{display:block}
 .guests>*:not(summary){margin-top:10px}
 textarea{font:inherit;width:100%;border-radius:12px;border:1px solid #9FB0C0;padding:8px 14px}
-.tag.p{background:#EEF1F4;color:var(--ink2)}
+.tag.p{background:#FCEFD2;color:#8A5A00}
+tbody tr.y td{background:#F3FAF6}tbody tr.n td{background:#FDF4F3}tbody tr.p td{background:#FFFAEE}
+tbody tr.y td:first-child{box-shadow:inset -5px 0 var(--ok)}
+tbody tr.n td:first-child{box-shadow:inset -5px 0 var(--bad)}
+tbody tr.p td:first-child{box-shadow:inset -5px 0 #D99A1C}
+.tag{font-weight:700}
+.stats .y b{color:var(--ok)}.stats .n b{color:var(--bad)}.stats .p b{color:#8A5A00}
 dialog{border:0;border-radius:18px;padding:22px;max-width:340px;box-shadow:0 20px 60px rgba(0,0,0,.3);color:var(--ink)}
 dialog::backdrop{background:rgba(39,52,69,.5)}
 dialog .row{display:flex;gap:8px;margin-top:16px;justify-content:flex-end}
@@ -125,9 +131,10 @@ dialog .row{display:flex;gap:8px;margin-top:16px;justify-content:flex-end}
     </div>
   </header>
   <div class="stats">
-    <div><b id="s-yes">0</b>مؤكدون</div>
+    <div class="y"><b id="s-yes">0</b>سيحضرون</div>
     <div><b id="s-people">0</b>عدد الأشخاص</div>
-    <div><b id="s-no">0</b>معتذرون</div>
+    <div class="n"><b id="s-no">0</b>معتذرون</div>
+    <div class="p"><b id="s-pend">0</b>لم يردّوا</div>
     <div><b id="s-all">0</b>إجمالي الردود</div>
   </div>
   <details class="guests">
@@ -148,7 +155,7 @@ dialog .row{display:flex;gap:8px;margin-top:16px;justify-content:flex-end}
     </div>
   </div>
   <div class="wrap"><table>
-    <thead><tr><th>الاسم</th><th>الهاتف</th><th>الحالة</th><th>العدد</th><th>التاريخ</th><th></th></tr></thead>
+    <thead><tr><th>الاسم</th><th>الحالة</th><th>الهاتف</th><th>العدد</th><th>التاريخ</th><th></th></tr></thead>
     <tbody id="rows"></tbody>
   </table></div>
   <p class="msg" id="m-dash" role="status"></p>

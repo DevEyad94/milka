@@ -115,6 +115,7 @@ async function load() {
   $('s-people').textContent = yes.reduce((n, r) => n + r.guests, 0);
   $('s-no').textContent = data.length - yes.length;
   $('s-all').textContent = data.length;
+  $('s-pend').textContent = pending().length;
   $('g-sum').textContent = guests.length ? '· ' + guests.length + ' مدعو · ' + pending().length + ' لم يردّوا' : '';
   render();
 }
@@ -140,10 +141,11 @@ function render() {
 function row(r) {
   const tr = document.createElement('tr');
   const mk = (text, ltr) => { const td = document.createElement('td'); td.textContent = text; if (ltr) td.dir = 'ltr'; return td; };
-  tr.append(mk(r.name), mk(r.phone, true));
+  tr.className = r.pending ? 'p' : r.attending ? 'y' : 'n';
+  tr.append(mk(r.name));
   const st = document.createElement('td'), tag = document.createElement('span');
   tag.className = 'tag ' + (r.pending ? 'p' : r.attending ? 'y' : 'n'); tag.textContent = r.pending ? 'لم يردّ' : r.attending ? 'سيحضر' : 'معتذر';
-  st.append(tag); tr.append(st);
+  st.append(tag); tr.append(st, mk(r.phone, true));
   if (r.pending) { tr.append(mk('-'), mk('-'), mk('')); return tr; }
   tr.append(mk(r.attending ? r.guests : '-'), mk(new Date(r.created_at).toLocaleDateString('en-GB')));
   const del = document.createElement('button');
