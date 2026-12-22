@@ -157,8 +157,9 @@ html{scroll-behavior:smooth}
   <section class="sec" aria-labelledby="h-rsvp">
     <h2 id="h-rsvp">تأكيد الحضور</h2>
     <form id="rsvp" novalidate>
-      <label>الاسم<input id="r-name" name="name" type="text" maxlength="80" autocomplete="name" required></label>
       <label>رقم الهاتف<input id="r-phone" name="phone" type="tel" maxlength="20" autocomplete="tel" dir="ltr" placeholder="9XXXXXXX" required></label>
+      <p class="note" id="r-hello" hidden></p>
+      <label id="n-wrap">الاسم<input id="r-name" name="name" type="text" maxlength="80" autocomplete="name" required></label>
       <fieldset>
         <legend>هل ستحضر؟</legend>
         <label class="opt"><input type="radio" name="att" value="yes" checked> سأحضر</label>
@@ -240,11 +241,27 @@ html{scroll-behavior:smooth}
   var latin=function(v){return v.replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)})};
   var sync=function(){document.getElementById('g-wrap').hidden=f.elements.att.value==='no';document.getElementById('g-num').hidden=f.elements.party.value!=='group'};
   f.addEventListener('change',sync);f.addEventListener('reset',function(){setTimeout(sync)});
+  var matched='';
+  var normPhone=function(v){var x=latin(v).replace(/[\s-]/g,'').replace(/^00/,'+');if(/^[79]\d{7}$/.test(x))x='+968'+x;else if(/^968\d{8}$/.test(x))x='+'+x;return x};
+  var hello=document.getElementById('r-hello'),nWrap=document.getElementById('n-wrap'),lookupSeq=0;
+  var lookup=function(){
+    var ph=normPhone(document.getElementById('r-phone').value),seq=++lookupSeq;
+    if(!/^\+\d{8,15}$/.test(ph)){matched='';hello.hidden=true;nWrap.hidden=false;return}
+    fetch(CONFIG.url+'/rest/v1/rpc/lookup_guest',{method:'POST',headers:{apikey:CONFIG.key,'Content-Type':'application/json'},body:JSON.stringify({p_phone:ph})})
+    .then(function(r){return r.ok?r.json():null}).then(function(n){
+      if(seq!==lookupSeq)return;
+      matched=typeof n==='string'?n:'';
+      if(matched){hello.textContent='أهلًا '+matched+'، اختر ردّك أدناه';hello.hidden=false;nWrap.hidden=true}
+      else{hello.hidden=true;nWrap.hidden=false}
+    }).catch(function(){})
+  };
+  document.getElementById('r-phone').addEventListener('input',lookup);
+  document.getElementById('r-phone').addEventListener('blur',lookup);
+  f.addEventListener('reset',function(){matched='';hello.hidden=true;nWrap.hidden=false});
   f.addEventListener('submit',function(e){
     e.preventDefault();
-    var name=document.getElementById('r-name').value.trim();
-    var phone=latin(document.getElementById('r-phone').value).replace(/[\s-]/g,'').replace(/^00/,'+');
-    if(/^[79]\d{7}$/.test(phone))phone='+968'+phone;
+    var name=matched||document.getElementById('r-name').value.trim();
+    var phone=normPhone(document.getElementById('r-phone').value);
     if(name.length<2){note.textContent='اكتب اسمك من فضلك';return}
     if(!/^\+\d{8,15}$/.test(phone)){note.textContent='اكتب رقم هاتف صحيح';return}
     var yes=f.elements.att.value==='yes';

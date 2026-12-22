@@ -15,6 +15,9 @@ Arabic invitation page with RSVP, and a private dashboard. Hosting: GitHub Pages
 5. SQL Editor: run `supabase/add-admin.sql` with your email.
 6. Put the project URL and publishable key in `config.js`.
 
+## Guest list (optional)
+Run `supabase/guests.sql`, then upload `name, phone` lines in the dashboard. Listed guests confirm with only their phone number. Anyone who types a listed number sees that guest's name.
+
 ## GitHub Pages
 Settings > Pages > Deploy from a branch > `main` / root.
 Invitation: `https://USERNAME.github.io/REPO/` - dashboard: add `admin.html`.

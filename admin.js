@@ -2,6 +2,7 @@ const db = supabase.createClient(CONFIG.url, CONFIG.key, { auth: { persistSessio
 const $ = id => document.getElementById(id);
 const VIEWS = ['v-login', 'v-mfa', 'v-enroll', 'v-dash'];
 const IDLE_MS = 10 * 60 * 1000;
+let guests = [];
 let data = [], filter = 'all', idleTimer = null, enrollFactor = null;
 
 function view(id) { VIEWS.forEach(v => { $(v).hidden = v !== id; }); }
@@ -28,7 +29,7 @@ function armIdle() {
 async function signOut(note) {
   clearTimeout(idleTimer);
   await db.auth.signOut();
-  data = []; $('rows').replaceChildren();
+  data = []; guests = []; $('rows').replaceChildren(); $('g-text').value = ''; $('g-file').value = '';
   view('v-login'); say('m-login', note || '');
 }
 document.querySelectorAll('[data-out]').forEach(b => { b.onclick = () => signOut(); });
@@ -106,24 +107,33 @@ async function load() {
   const res = await db.from('rsvp').select('*').order('created_at', { ascending: false });
   if (res.error) { say('m-dash', 'تعذّر تحميل البيانات'); return; }
   data = res.data;
+  const g = await db.from('guests').select('phone,name').order('name');
+  guests = g.error ? [] : g.data;
+  say('m-guests', g.error ? 'قائمة المدعوين غير مفعّلة بعد (شغّل supabase/guests.sql)' : '');
   const yes = data.filter(r => r.attending);
   $('s-yes').textContent = yes.length;
   $('s-people').textContent = yes.reduce((n, r) => n + r.guests, 0);
   $('s-no').textContent = data.length - yes.length;
   $('s-all').textContent = data.length;
+  $('g-sum').textContent = guests.length ? '· ' + guests.length + ' مدعو · ' + pending().length + ' لم يردّوا' : '';
   render();
+}
+
+function pending() {
+  const replied = new Set(data.map(r => r.phone));
+  return guests.filter(g => !replied.has(g.phone)).map(g => ({ ...g, pending: true }));
 }
 
 function visible() {
   const q = $('q').value.trim().toLowerCase();
-  return data.filter(r => (filter === 'all' || (filter === 'yes') === r.attending) &&
-    (!q || r.name.toLowerCase().includes(q) || r.phone.includes(q)));
+  const base = filter === 'pending' ? pending() : data.filter(r => filter === 'all' || (filter === 'yes') === r.attending);
+  return base.filter(r => (!q || r.name.toLowerCase().includes(q) || r.phone.includes(q)));
 }
 
 function render() {
   const list = visible();
   $('rows').replaceChildren(...list.map(row));
-  say('m-dash', list.length ? '' : (data.length ? 'لا نتائج مطابقة' : 'لا توجد ردود بعد'));
+  say('m-dash', list.length ? '' : (data.length || guests.length ? 'لا نتائج مطابقة' : 'لا توجد ردود بعد'));
   $('m-dash').style.color = 'var(--ink2)';
 }
 
@@ -132,8 +142,9 @@ function row(r) {
   const mk = (text, ltr) => { const td = document.createElement('td'); td.textContent = text; if (ltr) td.dir = 'ltr'; return td; };
   tr.append(mk(r.name), mk(r.phone, true));
   const st = document.createElement('td'), tag = document.createElement('span');
-  tag.className = 'tag ' + (r.attending ? 'y' : 'n'); tag.textContent = r.attending ? 'سيحضر' : 'معتذر';
+  tag.className = 'tag ' + (r.pending ? 'p' : r.attending ? 'y' : 'n'); tag.textContent = r.pending ? 'لم يردّ' : r.attending ? 'سيحضر' : 'معتذر';
   st.append(tag); tr.append(st);
+  if (r.pending) { tr.append(mk('-'), mk('-'), mk('')); return tr; }
   tr.append(mk(r.attending ? r.guests : '-'), mk(new Date(r.created_at).toLocaleDateString('en-GB')));
   const del = document.createElement('button');
   del.className = 'danger'; del.textContent = 'حذف';
@@ -157,6 +168,51 @@ function confirmBox(title, text) {
   });
 }
 
+// ---- Guest list upload ----
+function normPhone(v) {
+  let x = v.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[\s\-()\u200e\u200f]/g, '').replace(/^00/, '+');
+  if (/^[79]\d{7}$/.test(x)) x = '+968' + x;
+  else if (/^968\d{8}$/.test(x)) x = '+' + x;
+  return /^\+\d{8,15}$/.test(x) ? x : null;
+}
+
+function parseGuests(text) {
+  const rows = new Map(), bad = [];
+  text.replace(/^\ufeff/, '').split(/\r?\n/).forEach((line, i) => {
+    const parts = line.split(/[,;\t،]/).map(p => p.trim().replace(/^"|"$/g, '')).filter(Boolean);
+    if (!parts.length) return;
+    const at = parts.findIndex(p => normPhone(p));
+    const name = parts.find((p, j) => j !== at && !normPhone(p));
+    if (at < 0 || !name || name.length < 2 || name.length > 80) { bad.push(i + 1); return; }
+    rows.set(normPhone(parts[at]), name);
+  });
+  return { rows: [...rows].map(([phone, name]) => ({ phone, name })), bad };
+}
+
+$('g-file').onchange = async () => {
+  const f = $('g-file').files[0];
+  if (f) $('g-text').value = await f.text();
+};
+
+$('g-up').onclick = async () => {
+  const { rows, bad } = parseGuests($('g-text').value);
+  if (!rows.length) { say('m-guests', 'لا توجد أسطر صالحة'); return; }
+  $('g-up').disabled = true;
+  const { error } = await db.from('guests').upsert(rows, { onConflict: 'phone' });
+  $('g-up').disabled = false;
+  if (error) { say('m-guests', 'تعذّر الرفع: ' + error.message); return; }
+  $('g-text').value = ''; $('g-file').value = '';
+  await load();
+  // A header line is expected to be skipped; report every skipped line number anyway
+  say('m-guests', 'تم رفع ' + rows.length + (bad.length ? ' · أسطر متجاهلة: ' + bad.slice(0, 10).join(', ') : ''), true);
+};
+
+$('g-clear').onclick = async () => {
+  if (!await confirmBox('حذف قائمة المدعوين', 'سيتم حذف جميع المدعوين (' + guests.length + '). الردود تبقى. لا يمكن التراجع.')) return;
+  const { error } = await db.from('guests').delete().neq('phone', '');
+  if (error) say('m-guests', 'تعذّر الحذف'); else load();
+};
+
 $('q').oninput = render;
 document.querySelectorAll('[data-f]').forEach(b => b.onclick = () => {
   filter = b.dataset.f;
@@ -167,7 +223,7 @@ $('refresh').onclick = load;
 $('csv').onclick = () => {
   // Prefix formula characters so a spreadsheet treats guest input as text
   const safe = v => '"' + String(v).replace(/^([=+\-@\t\r])/, "'$1").replace(/"/g, '""') + '"';
-  const lines = [['name', 'phone', 'attending', 'guests', 'date'], ...visible().map(r => [r.name, r.phone, r.attending ? 'yes' : 'no', r.guests, r.created_at])];
+  const lines = [['name', 'phone', 'attending', 'guests', 'date'], ...visible().map(r => [r.name, r.phone, r.pending ? 'no reply' : r.attending ? 'yes' : 'no', r.pending ? '' : r.guests, r.pending ? '' : r.created_at])];
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob(['\ufeff' + lines.map(l => l.map(safe).join(',')).join('\r\n')], { type: 'text/csv' }));
   a.download = 'rsvp.csv';

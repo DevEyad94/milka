@@ -55,6 +55,13 @@ tr:last-child td{border-bottom:0}
 .tag{display:inline-block;padding:1px 10px;border-radius:999px;font-size:13px}
 .tag.y{background:#DDF1E8;color:var(--ok)}.tag.n{background:#F6E1DE;color:var(--bad)}
 td button{min-height:34px;padding:0 12px;font-size:13px}
+.guests{background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:16px;padding:12px 16px;margin-bottom:14px}
+.guests summary{cursor:pointer;font-weight:700}
+.guests summary span{font-weight:400;color:var(--ink2);font-size:13px}
+.guests[open]{display:block}
+.guests>*:not(summary){margin-top:10px}
+textarea{font:inherit;width:100%;border-radius:12px;border:1px solid #9FB0C0;padding:8px 14px}
+.tag.p{background:#EEF1F4;color:var(--ink2)}
 dialog{border:0;border-radius:18px;padding:22px;max-width:340px;box-shadow:0 20px 60px rgba(0,0,0,.3);color:var(--ink)}
 dialog::backdrop{background:rgba(39,52,69,.5)}
 dialog .row{display:flex;gap:8px;margin-top:16px;justify-content:flex-end}
@@ -123,12 +130,21 @@ dialog .row{display:flex;gap:8px;margin-top:16px;justify-content:flex-end}
     <div><b id="s-no">0</b>معتذرون</div>
     <div><b id="s-all">0</b>إجمالي الردود</div>
   </div>
+  <details class="guests">
+    <summary>قائمة المدعوين <span id="g-sum"></span></summary>
+    <p>ارفع ملف CSV أو الصق القائمة، كل سطر: الاسم، رقم الهاتف. الرقم المكرر يُحدَّث.</p>
+    <input id="g-file" type="file" accept=".csv,.txt,text/csv,text/plain">
+    <textarea id="g-text" rows="5" placeholder="محمد علي, 91234567"></textarea>
+    <div class="tools" style="margin:0"><button type="button" id="g-up">رفع القائمة</button><button type="button" id="g-clear" class="danger">حذف القائمة</button></div>
+    <p class="msg" id="m-guests" role="status"></p>
+  </details>
   <div class="tools">
     <input id="q" type="search" placeholder="بحث بالاسم أو الرقم" aria-label="بحث">
     <div class="seg" role="group" aria-label="تصفية">
       <button type="button" data-f="all" aria-pressed="true">الكل</button>
       <button type="button" data-f="yes" aria-pressed="false">سيحضر</button>
       <button type="button" data-f="no" aria-pressed="false">معتذر</button>
+      <button type="button" data-f="pending" aria-pressed="false">لم يردّ</button>
     </div>
   </div>
   <div class="wrap"><table>
