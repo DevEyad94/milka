@@ -126,7 +126,7 @@ function pending() {
 
 function visible() {
   const q = $('q').value.trim().toLowerCase();
-  const base = filter === 'pending' ? pending() : data.filter(r => filter === 'all' || (filter === 'yes') === r.attending);
+  const base = filter === 'pending' ? pending() : filter === 'all' ? [...data, ...pending()] : data.filter(r => (filter === 'yes') === r.attending);
   return base.filter(r => (!q || r.name.toLowerCase().includes(q) || r.phone.includes(q)));
 }
 
