@@ -3,7 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>موقع دعوة عقد القران</title>
+<title>دعوة عقد قران إياد</title>
+<meta name="description" content="الجمعة ٥ فبراير ٢٠٢٧م، الساعة ٨:٣٠ مساءً - مجمع أهل البيت (ع) - القرم">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="دعوة عقد قران إياد">
+<meta property="og:description" content="الجمعة ٥ فبراير ٢٠٢٧م، الساعة ٨:٣٠ مساءً - مجمع أهل البيت (ع) - القرم">
+<meta property="og:url" content="https://deveyad94.github.io/milka/">
+<meta property="og:image" content="https://deveyad94.github.io/milka/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="1200">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -157,7 +169,7 @@ html{scroll-behavior:smooth}
   <section class="sec" aria-labelledby="h-rsvp">
     <h2 id="h-rsvp">تأكيد الحضور</h2>
     <form id="rsvp" novalidate>
-      <label>رقم الهاتف<input id="r-phone" name="phone" type="tel" maxlength="20" autocomplete="tel" dir="ltr" placeholder="9XXXXXXX" required></label>
+      <label id="p-wrap">رقم الهاتف<input id="r-phone" name="phone" type="tel" maxlength="20" autocomplete="tel" dir="ltr" placeholder="9XXXXXXX" required></label>
       <p class="note" id="r-hello" hidden></p>
       <label id="n-wrap">الاسم<input id="r-name" name="name" type="text" maxlength="80" autocomplete="name" required></label>
       <fieldset>
@@ -215,7 +227,8 @@ html{scroll-behavior:smooth}
     el('s').textContent=ar(s%60);
   }
   tick();setInterval(tick,1000);
-  var text='🤍 يتشرف عبدالله بن قاسم بن حمزة الحمزة بدعوتكم لحضور عقد قران ابنه إياد\n\n📅 الجمعة ٥ فبراير ٢٠٢٧م\n🕣 الساعة ٨:٣٠ مساءً\n📍 مجمع أهل البيت (ع) - القرم\n\n🗺️ الموقع على خرائط جوجل:\nhttps://www.google.com/maps/search/?api=1&query=%D9%85%D8%AC%D9%85%D8%B9+%D8%A3%D9%87%D9%84+%D8%A7%D9%84%D8%A8%D9%8A%D8%AA+%D8%A7%D9%84%D9%82%D8%B1%D9%85+%D9%85%D8%B3%D9%82%D8%B7\n\n🔗 تفاصيل الدعوة:\n'+location.href.split('#')[0]+'\n\nبحضوركم تكتمل أفراحنا 🌿';
+  var page=location.href.split(/[?#]/)[0];
+  var text='🤍 يتشرف عبدالله بن قاسم بن حمزة الحمزة بدعوتكم لحضور عقد قران ابنه إياد\n\n📅 الجمعة ٥ فبراير ٢٠٢٧م\n🕣 الساعة ٨:٣٠ مساءً\n📍 مجمع أهل البيت (ع) - القرم\n\n🗺️ الموقع على خرائط جوجل:\nhttps://www.google.com/maps/search/?api=1&query=%D9%85%D8%AC%D9%85%D8%B9+%D8%A3%D9%87%D9%84+%D8%A7%D9%84%D8%A8%D9%8A%D8%AA+%D8%A7%D9%84%D9%82%D8%B1%D9%85+%D9%85%D8%B3%D9%82%D8%B7\n\n🔗 تفاصيل الدعوة:\n'+page+'\n\nبحضوركم تكتمل أفراحنا 🌿';
   el('copy').addEventListener('click',function(){
     var n=el('note');
     try{navigator.clipboard.writeText(text).then(function(){n.textContent='تم النسخ'},function(){n.textContent='تعذر النسخ، انسخ التفاصيل من الأعلى'})}
@@ -226,7 +239,7 @@ html{scroll-behavior:smooth}
 (function(){
   var ICS="BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Eyad Wedding//AR\r\nCALSCALE:GREGORIAN\r\nMETHOD:PUBLISH\r\nBEGIN:VEVENT\r\nUID:eyad-nikah-20270205@invitation\r\nDTSTAMP:20261121T150000Z\r\nDTSTART:20270205T163000Z\r\nDTEND:20270205T193000Z\r\nSUMMARY:عقد قران إياد\r\nLOCATION:مجمع أهل البيت (ع) - القرم، مسقط\r\nDESCRIPTION:دعوة عقد قران إياد بن عبدالله بن قاسم بن حمزة الحمزة\\n__SITE__\r\nURL:__SITE__\r\nBEGIN:VALARM\r\nTRIGGER:-P1D\r\nACTION:DISPLAY\r\nDESCRIPTION:غدًا عقد قران إياد\r\nEND:VALARM\r\nBEGIN:VALARM\r\nTRIGGER:-PT2H\r\nACTION:DISPLAY\r\nDESCRIPTION:عقد قران إياد بعد ساعتين\r\nEND:VALARM\r\nEND:VEVENT\r\nEND:VCALENDAR";
   document.getElementById('ics').addEventListener('click',function(){
-    var url=URL.createObjectURL(new Blob([ICS.split('__SITE__').join(location.href.split('#')[0])],{type:'text/calendar;charset=utf-8'}));
+    var url=URL.createObjectURL(new Blob([ICS.split('__SITE__').join(location.href.split(/[?#]/)[0])],{type:'text/calendar;charset=utf-8'}));
     var l=document.createElement('a');l.href=url;l.download='invitation.ics';document.body.appendChild(l);l.click();l.remove();
     setTimeout(function(){URL.revokeObjectURL(url)},1000);
   });
@@ -235,53 +248,63 @@ html{scroll-behavior:smooth}
 <script src="config.js"></script>
 <script>
 (function(){
-  var page=location.href.split('#')[0];
+  var page=location.href.split(/[?#]/)[0];
   document.querySelectorAll('.cal-list a').forEach(function(a){a.href=a.href.replace('__SITEENC__',encodeURIComponent(page))});
   var f=document.getElementById('rsvp'),note=document.getElementById('r-note'),btn=document.getElementById('r-send');
   var latin=function(v){return v.replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)})};
   var sync=function(){document.getElementById('g-wrap').hidden=f.elements.att.value==='no';document.getElementById('g-num').hidden=f.elements.party.value!=='group'};
   f.addEventListener('change',sync);f.addEventListener('reset',function(){setTimeout(sync)});
-  var matched='';
   var normPhone=function(v){var x=latin(v).replace(/[\s-]/g,'').replace(/^00/,'+');if(/^[79]\d{7}$/.test(x))x='+968'+x;else if(/^968\d{8}$/.test(x))x='+'+x;return x};
-  var hello=document.getElementById('r-hello'),nWrap=document.getElementById('n-wrap'),lookupSeq=0;
-  var lookup=function(){
-    var ph=normPhone(document.getElementById('r-phone').value),seq=++lookupSeq;
-    if(!/^\+\d{8,15}$/.test(ph)){matched='';hello.hidden=true;nWrap.hidden=false;return}
-    fetch(CONFIG.url+'/rest/v1/rpc/lookup_guest',{method:'POST',headers:{apikey:CONFIG.key,'Content-Type':'application/json'},body:JSON.stringify({p_phone:ph})})
-    .then(function(r){return r.ok?r.json():null}).then(function(n){
-      if(seq!==lookupSeq)return;
-      matched=typeof n==='string'?n:'';
-      if(matched){hello.textContent='أهلًا '+matched+'، اختر ردّك أدناه';hello.hidden=false;nWrap.hidden=true}
-      else{hello.hidden=true;nWrap.hidden=false}
-    }).catch(function(){})
-  };
-  document.getElementById('r-phone').addEventListener('input',lookup);
-  document.getElementById('r-phone').addEventListener('blur',lookup);
-  f.addEventListener('reset',function(){matched='';hello.hidden=true;nWrap.hidden=false});
+  var rpc=function(fn,body){return fetch(CONFIG.url+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:CONFIG.key,'Content-Type':'application/json'},body:JSON.stringify(body)})};
+  // Personal link (?g=code): the guest is already known, so no name or phone is asked
+  var code=new URLSearchParams(location.search).get('g'),guest=null;
+  if(code){
+    btn.disabled=true;
+    rpc('guest_by_code',{p_code:code}).then(function(r){return r.ok?r.json():null}).then(function(g){
+      if(!g||!g.name)return;
+      guest=g;
+      var hello=document.getElementById('r-hello');
+      hello.textContent='أهلًا '+g.name+(g.attending===null?'، اختر ردّك أدناه':'، وصلنا ردّك ويمكنك تعديله');
+      hello.hidden=false;
+      document.getElementById('p-wrap').hidden=true;document.getElementById('n-wrap').hidden=true;
+      if(g.attending!==null){
+        f.elements.att.value=g.attending?'yes':'no';
+        if(g.attending){f.elements.party.value=g.guests>1?'group':'solo';if(g.guests>1)document.getElementById('r-guests').value=g.guests}
+        sync();
+      }
+    }).catch(function(){}).then(function(){btn.disabled=false});
+  }
   f.addEventListener('submit',function(e){
     e.preventDefault();
-    var name=matched||document.getElementById('r-name').value.trim();
+    var name=guest?guest.name:document.getElementById('r-name').value.trim();
     var phone=normPhone(document.getElementById('r-phone').value);
-    if(name.length<2){note.textContent='اكتب اسمك من فضلك';return}
-    if(!/^\+\d{8,15}$/.test(phone)){note.textContent='اكتب رقم هاتف صحيح';return}
+    if(!guest&&name.length<2){note.textContent='اكتب اسمك من فضلك';return}
+    if(!guest&&!/^\+\d{8,15}$/.test(phone)){note.textContent='اكتب رقم هاتف صحيح';return}
     var yes=f.elements.att.value==='yes';
     var party=f.elements.party.value,guests=party==='solo'?1:Number(latin(document.getElementById('r-guests').value.trim()));
     if(yes&&!party){note.textContent='اختر فردي أو مجموعة';return}
     if(yes&&party==='group'&&!(guests>=2&&guests<=50)){note.textContent='اكتب عدد المجموعة من ٢ إلى ٥٠';return}
     btn.disabled=true;note.textContent='جارٍ الإرسال...';
     var count=yes?guests:0;
+    var locked='هذا الرقم مسجّل من قبل. للتعديل استخدم رابط دعوتك الخاص أو تواصل مع أهل الدعوة';
     var post=function(path,body){return fetch(CONFIG.url+'/rest/v1/'+path,{method:'POST',headers:{apikey:CONFIG.key,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(body)})};
-    var done=function(updated){note.textContent=updated?'تم تحديث ردك':yes?'تم تأكيد حضورك، نسعد بكم':'وصلنا اعتذارك، شكرًا لك';f.reset()};
+    var done=function(updated){note.textContent=updated?'تم تحديث ردك':yes?'تم تأكيد حضورك، نسعد بكم':'وصلنا اعتذارك، شكرًا لك';if(!guest)f.reset()};
+    var failed=function(){note.textContent='تعذّر الإرسال، حاول مرة أخرى'},ready=function(){btn.disabled=false};
+    if(guest){
+      rpc('reply_by_code',{p_code:code,p_attending:yes,p_guests:count}).then(function(r){if(!r.ok)throw 0;return r.json()})
+      .then(function(x){if(!x)throw 0;done(x==='updated')}).catch(failed).then(ready);
+      return;
+    }
     post('rpc/submit_reply',{p_phone:phone,p_name:name,p_attending:yes,p_guests:count}).then(function(r){
-      if(r.ok)return r.json().then(function(x){done(x==='updated')});
+      if(r.ok)return r.json().then(function(x){if(x==='locked')note.textContent=locked;else done(x==='updated')});
       if(r.status!==404)throw 0;
       // Database not upgraded yet: first replies only
       return post('rsvp',{name:name,phone:phone,attending:yes,guests:count}).then(function(r2){
         if(r2.ok)done(false);
-        else if(r2.status===409)note.textContent='هذا الرقم مسجّل من قبل. للتعديل تواصل مع أهل الدعوة';
+        else if(r2.status===409)note.textContent=locked;
         else throw 0;
       });
-    }).catch(function(){note.textContent='تعذّر الإرسال، حاول مرة أخرى'}).then(function(){btn.disabled=false});
+    }).catch(failed).then(ready);
   });
 })();
 </script>

@@ -107,7 +107,7 @@ async function load() {
   const res = await db.from('rsvp').select('*').order('created_at', { ascending: false });
   if (res.error) { say('m-dash', 'تعذّر تحميل البيانات'); return; }
   data = res.data;
-  const g = await db.from('guests').select('phone,name').order('name');
+  const g = await db.from('guests').select('*').order('name');
   guests = g.error ? [] : g.data;
   say('m-guests', g.error ? 'قائمة المدعوين غير مفعّلة بعد (شغّل supabase/guests.sql)' : '');
   const yes = data.filter(r => r.attending);
@@ -138,6 +138,23 @@ function render() {
   $('m-dash').style.color = 'var(--ink2)';
 }
 
+// ---- WhatsApp: opens a ready-written message; nothing is sent until the admin presses send ----
+const EVENT = 'الجمعة ٥ فبراير ٢٠٢٧م، الساعة ٨:٣٠ مساءً\nمجمع أهل البيت (ع) - القرم';
+const MESSAGES = {
+  invite: name => 'السلام عليكم ' + name + '\n\nيتشرف عبدالله بن قاسم بن حمزة الحمزة بدعوتكم لحضور عقد قران ابنه إياد\n' + EVENT + '\n\nتفاصيل الدعوة وتأكيد الحضور:\n',
+  remind: name => 'السلام عليكم ' + name + '\n\nنذكّركم بدعوة عقد قران إياد\n' + EVENT + '\n\nنرجو تأكيد الحضور من الرابط:\n'
+};
+function whatsapp(guest, kind, label) {
+  const a = document.createElement('a');
+  const site = new URL('./', location.href).href;
+  // Without a code (invite-links.sql not run yet) the message carries the general link
+  const link = guest.code ? site + '?g=' + encodeURIComponent(guest.code) : site;
+  a.href = 'https://wa.me/' + guest.phone.replace(/\D/g, '') + '?text=' + encodeURIComponent(MESSAGES[kind](guest.name) + link);
+  a.target = '_blank'; a.rel = 'noopener noreferrer';
+  a.className = 'wa'; a.textContent = label;
+  return a;
+}
+
 function row(r) {
   const tr = document.createElement('tr');
   const mk = (text, ltr) => { const td = document.createElement('td'); td.textContent = text; if (ltr) td.dir = 'ltr'; return td; };
@@ -149,7 +166,7 @@ function row(r) {
   const change = document.createElement('button');
   change.className = 'line'; change.textContent = 'تعديل';
   change.onclick = () => openEdit(r);
-  if (r.pending) { const td = document.createElement('td'); td.append(change); tr.append(mk('-'), mk('-'), td); return tr; }
+  if (r.pending) { const td = document.createElement('td'); td.append(whatsapp(r, 'invite', 'دعوة'), whatsapp(r, 'remind', 'تذكير'), change); tr.append(mk('-'), mk('-'), td); return tr; }
   tr.append(mk(r.attending ? r.guests : '-'), mk(new Date(r.created_at).toLocaleDateString('en-GB')));
   const del = document.createElement('button');
   del.className = 'danger'; del.textContent = 'حذف';
@@ -158,7 +175,9 @@ function row(r) {
     const { error } = await db.from('rsvp').delete().eq('id', r.id);
     if (error) say('m-dash', 'تعذّر الحذف'); else load();
   };
-  const td = document.createElement('td'); td.append(change, del); tr.append(td);
+  const td = document.createElement('td'), listed = guests.find(g => g.phone === r.phone);
+  if (listed) td.append(whatsapp(listed, 'invite', 'دعوة'));
+  td.append(change, del); tr.append(td);
   return tr;
 }
 
@@ -242,7 +261,7 @@ $('g-up').onclick = async () => {
 };
 
 $('g-clear').onclick = async () => {
-  if (!await confirmBox('حذف قائمة المدعوين', 'سيتم حذف جميع المدعوين (' + guests.length + '). الردود تبقى. لا يمكن التراجع.')) return;
+  if (!await confirmBox('حذف قائمة المدعوين', 'سيتم حذف جميع المدعوين (' + guests.length + '). الردود تبقى، لكن روابط الدعوة المرسلة تتوقف عن العمل. لا يمكن التراجع.')) return;
   const { error } = await db.from('guests').delete().neq('phone', '');
   if (error) say('m-guests', 'تعذّر الحذف'); else load();
 };
