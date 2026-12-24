@@ -148,7 +148,9 @@ function whatsapp(guest, kind, label) {
   const a = document.createElement('a');
   const site = new URL('./', location.href).href;
   // Without a code (invite-links.sql not run yet) the message carries the general link
-  const link = guest.code ? site + '?g=' + encodeURIComponent(guest.code) : site;
+  let link = guest.code ? site + '?g=' + encodeURIComponent(guest.code) : site;
+  // A reminder opens the confirmation-only view
+  if (kind === 'remind') link += (guest.code ? '&' : '?') + 'rsvp';
   // Not wa.me, which can fail to connect: phones open the app, computers open WhatsApp Web
   const mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
   a.href = (mobile ? 'whatsapp://send' : 'https://web.whatsapp.com/send') + '?phone=' + guest.phone.replace(/\D/g, '') + '&text=' + encodeURIComponent(MESSAGES[kind](guest.name) + link);

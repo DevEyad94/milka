@@ -19,7 +19,7 @@ Arabic invitation page with RSVP, and a private dashboard. Hosting: GitHub Pages
 Run `supabase/guests.sql`, then upload `name, phone` lines in the dashboard.
 
 ## Personal invite links
-Run `supabase/invite-links.sql` (after `guests.sql` and `edit-replies.sql`; run it again if you rerun `edit-replies.sql`). Each listed guest gets a `?g=code` link that shows their name and lets them reply or change their reply. Anyone holding a link can do the same, so send each only to its guest. The dashboard's WhatsApp buttons include the link. Deleting the guest list cancels all links.
+Run `supabase/invite-links.sql` (after `guests.sql` and `edit-replies.sql`; run it again if you rerun `edit-replies.sql`). Each listed guest gets a `?g=code` link that shows their name and lets them reply or change their reply. Anyone holding a link can do the same, so send each only to its guest. The dashboard's WhatsApp buttons include the link. Deleting the guest list cancels all links. Add `&rsvp` to a link for a confirmation-only page (the reminder button does this).
 
 ## Changing replies
 Run `supabase/edit-replies.sql`. Guests can then resend the form with the same phone to change their reply, and the dashboard can edit any reply. After `invite-links.sql`, listed guests can change theirs only through their personal link.

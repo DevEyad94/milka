@@ -122,10 +122,24 @@ html{scroll-behavior:smooth}
   @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* ---- Confirmation-only view (?rsvp) ---- */
+.mini{display:none;text-align:center;padding:30px 24px 0}
+.mini h1{margin:0;font-family:var(--display);font-size:34px;line-height:1.4}
+.mini p{margin:4px 0 0;color:var(--ink-2);font-size:15px}
+.mini a{display:inline-block;margin-top:8px;color:var(--ink);font-size:14px;font-weight:700}
+.only .mini{display:block}
+.only .hero,.only .verse,.only .actions,.only section[aria-labelledby=h-count],.only section[aria-labelledby=h-det]{display:none}
 </style>
+<script>if(new URLSearchParams(location.search).has('rsvp'))document.documentElement.classList.add('only')</script>
 </head>
 <body>
 <main class="col">
+  <header class="mini">
+    <h1>عقد قران إياد</h1>
+    <p>الجمعة ٥ فبراير ٢٠٢٧م · الساعة ٨:٣٠ مساءً<br>مجمع أهل البيت (ع) - القرم</p>
+    <a id="full" href="./">عرض الدعوة كاملة</a>
+  </header>
   <section class="hero" aria-label="الدعوة">
     <div class="l alef" aria-hidden="true">إ</div>
     <div class="l fa" aria-hidden="true">ف</div>
@@ -258,6 +272,7 @@ html{scroll-behavior:smooth}
   var rpc=function(fn,body){return fetch(CONFIG.url+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:CONFIG.key,'Content-Type':'application/json'},body:JSON.stringify(body)})};
   // Personal link (?g=code): the guest is already known, so no name or phone is asked
   var code=new URLSearchParams(location.search).get('g'),guest=null;
+  if(code)document.getElementById('full').href='./?g='+encodeURIComponent(code);
   if(code){
     btn.disabled=true;
     rpc('guest_by_code',{p_code:code}).then(function(r){return r.ok?r.json():null}).then(function(g){
