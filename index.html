@@ -279,14 +279,25 @@ html{scroll-behavior:smooth}
       if(!g||!g.name)return;
       guest=g;
       var hello=document.getElementById('r-hello');
-      hello.textContent='أهلًا '+g.name+(g.attending===null?'، اختر ردّك أدناه':'، وصلنا ردّك ويمكنك تعديله');
+      var show=function(text){
+        hello.textContent='أهلًا '+g.name+text;
+        if(g.attending!==null){
+          f.elements.att.value=g.attending?'yes':'no';
+          if(g.attending){f.elements.party.value=g.guests>1?'group':'solo';if(g.guests>1)document.getElementById('r-guests').value=g.guests}
+          btn.textContent='حفظ التعديل';
+          sync();
+        }
+      };
       hello.hidden=false;
       document.getElementById('p-wrap').hidden=true;document.getElementById('n-wrap').hidden=true;
-      if(g.attending!==null){
-        f.elements.att.value=g.attending?'yes':'no';
-        if(g.attending){f.elements.party.value=g.guests>1?'group':'solo';if(g.guests>1)document.getElementById('r-guests').value=g.guests}
-        sync();
-      }
+      var replied='، وصلنا ردّك ويمكنك تعديله',ask='، اختر ردّك أدناه';
+      if(g.attending!==null||!new URLSearchParams(location.search).has('rsvp')){show(g.attending===null?ask:replied);return}
+      // Confirmation link, no reply yet: opening it records "attending, 1 person". An existing reply is never touched.
+      return rpc('reply_by_code',{p_code:code,p_attending:true,p_guests:1}).then(function(r){return r.ok?r.json():null}).then(function(x){
+        if(!x){show(ask);return}
+        g.attending=true;g.guests=1;
+        show('، تم تأكيد حضورك. يمكنك تعديل العدد أو الاعتذار أدناه');
+      },function(){show(ask)});
     }).catch(function(){}).then(function(){btn.disabled=false});
   }
   f.addEventListener('submit',function(e){
