@@ -149,8 +149,11 @@ function whatsapp(guest, kind, label) {
   const site = new URL('./', location.href).href;
   // Without a code (invite-links.sql not run yet) the message carries the general link
   const link = guest.code ? site + '?g=' + encodeURIComponent(guest.code) : site;
-  a.href = 'https://wa.me/' + guest.phone.replace(/\D/g, '') + '?text=' + encodeURIComponent(MESSAGES[kind](guest.name) + link);
-  a.target = '_blank'; a.rel = 'noopener noreferrer';
+  // Not wa.me, which can fail to connect: phones open the app, computers open WhatsApp Web
+  const mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+  a.href = (mobile ? 'whatsapp://send' : 'https://web.whatsapp.com/send') + '?phone=' + guest.phone.replace(/\D/g, '') + '&text=' + encodeURIComponent(MESSAGES[kind](guest.name) + link);
+  if (!mobile) a.target = '_blank';
+  a.rel = 'noopener noreferrer';
   a.className = 'wa'; a.textContent = label;
   return a;
 }
